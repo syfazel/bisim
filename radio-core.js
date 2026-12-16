@@ -98,7 +98,7 @@ export async function deriveChannel({ mode, region, freq, code, pin, iterations 
  * so the client must use the identity the server returns.
  */
 export class OwnServerTokenSource {
-  constructor(baseUrl, fetchImpl = globalThis.fetch) { this.base = baseUrl.replace(/\/$/, ""); this.fetch = fetchImpl; this.kind = "own"; }
+  constructor(baseUrl, fetchImpl = (...a) => globalThis.fetch(...a)) { this.base = baseUrl.replace(/\/$/, ""); this.fetch = fetchImpl; this.kind = "own"; }
   async connectionDetails(ch, identity, name) {
     const body = ch.mode === "public"
       ? { mode: "public", region: ch.region, freq: ch.freq, identity, name }
@@ -127,7 +127,7 @@ export class OwnServerTokenSource {
  */
 export const DEV_TOKEN_ENDPOINT = "https://cloud-api.livekit.io/api/v2/sandbox/connection-details";
 export class DevTokenSource {
-  constructor(tokenServerId, { endpoint = DEV_TOKEN_ENDPOINT, fetchImpl = globalThis.fetch, now = () => Date.now() } = {}) {
+  constructor(tokenServerId, { endpoint = DEV_TOKEN_ENDPOINT, fetchImpl = (...a) => globalThis.fetch(...a), now = () => Date.now() } = {}) {
     this.id = String(tokenServerId).trim(); this.endpoint = endpoint; this.fetch = fetchImpl; this.now = now; this.kind = "dev";
     this._dir = null; // cached {serverUrl, token, exp}
   }
