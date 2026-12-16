@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0f2a22">
+<title>بی‌سیم</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg"></div>
+<main id="join" class="glass card">
+  <h1>بی‌سیم</h1>
+  <p class="muted">منطقه و فرکانس یا کد کانال را بزن، دکمه را نگه دار و حرف بزن.</p>
+  <div class="tabs">
+    <button id="tabOpen" class="tab active">کانال عمومی</button>
+    <button id="tabPrivate" class="tab">کانال خصوصی (رمزدار)</button>
+  </div>
+  <label>منطقه <input id="region" maxlength="16" placeholder="مثلاً تهران یا THR" value="تهران" autocomplete="off"></label>
+  <div id="openBox">
+    <label>فرکانس (۱۰۰ تا ۹۹۹) <input id="freq" dir="ltr" inputmode="numeric" maxlength="3" placeholder="146"></label>
+    <div class="row"><span class="muted small">کانال‌های فعال این منطقه:</span><button id="refresh" class="small">تازه کن</button></div>
+    <div id="pubList" class="publist"><span class="muted small">—</span></div>
+    <p class="warn">کانال عمومی بدون رمز است و هر کسی می‌تواند بیاید و بشنود. صدا فقط در مسیر رمز می‌شود، نه سرتاسری.</p>
+  </div>
+  <div id="privateBox" hidden>
+    <label>کد کانال (۱۲ حرفی)
+      <div class="row"><input id="code" dir="ltr" placeholder="XXXX-XXXX-XXXX" autocomplete="off"><button id="gen" class="small">کد تازه</button></div>
+    </label>
+    <label>رمز (PIN، ۴ تا ۸ حرف یا رقم — اجباری؛ بهتر است ۶ تا ۸) <input id="pin" dir="ltr" maxlength="8" autocomplete="off" type="password"></label>
+    <p class="muted small">کد و رمز از گوشی بیرون نمی‌روند؛ صدا سرتاسری رمز می‌شود. کد را فقط به کسانی بده که باید بشنوند.</p>
+  </div>
+  <label>کال‌ساین (نام شما) <input id="name" maxlength="32" placeholder="مثلاً مایکل"></label>
+  <details><summary>تنظیمات اتصال</summary>
+    <label>آدرس سرور توکن خودمان <input id="tokenServer" dir="ltr" placeholder="https://..."></label>
+    <label>یا شناسهٔ سرور توکن آزمایشی LiveKit (فقط تست) <input id="sandboxId" dir="ltr" placeholder="bisim-xxxxxx"></label>
+  </details>
+  <button id="joinBtn" class="primary">روشن کردن بی‌سیم</button>
+  <p id="joinErr" class="err"></p>
+</main>
+
+<main id="room" class="hidden">
+  <header class="glass lcd">
+    <div class="lcd-top"><span id="chName"></span><span id="sig" class="sig">●</span></div>
+    <div id="lcdState" class="lcd-state">آماده</div>
+    <div class="lcd-bottom"><span id="status" class="muted small"></span><span id="timer" class="small"></span></div>
+  </header>
+  <section class="glass peers"><div class="muted small">روی کانال:</div><div id="peers"></div></section>
+  <button id="ptt" class="ptt" aria-label="فشار بده و حرف بزن"><span id="pttLabel">نگه دار و حرف بزن</span></button>
+  <section class="glass settings">
+    <label class="chk"><input type="checkbox" id="optBeep" checked> بوق روجر</label>
+    <label class="chk"><input type="checkbox" id="optFx"> افکت رادیویی</label>
+    <label class="vol">صدا <input type="range" id="vol" min="0" max="2" step="0.05" value="1"></label>
+    <button id="leave" class="small">خاموش</button>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
