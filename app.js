@@ -17,8 +17,8 @@ let identity = deviceId; // replaced by the identity actually used in the room (
 
 // ---------- settings ----------
 const qs = new URLSearchParams(location.search);
-$("tokenServer").value = qs.get("server") ?? LS.getItem("bisim.tokenServer") ?? CONFIG.tokenServer ?? "";
-$("sandboxId").value = qs.get("sandbox") ?? qs.get("devtoken") ?? LS.getItem("bisim.sandboxId") ?? CONFIG.devTokenServerId ?? "";
+$("tokenServer").value = qs.get("server") ?? (LS.getItem("bisim.tokenServer") || CONFIG.tokenServer || "");
+$("sandboxId").value = qs.get("sandbox") ?? qs.get("devtoken") ?? (LS.getItem("bisim.sandboxId") || CONFIG.devTokenServerId || "");
 $("name").value = LS.getItem("bisim.name") || "";
 $("region").value = LS.getItem("bisim.region") || $("region").value;
 function tokenSource() {
@@ -57,7 +57,7 @@ async function refreshList() {
       b.onclick = () => { $("freq").value = c.freq; };
       box.appendChild(b);
     }
-  } catch { box.innerHTML = '<span class="muted small">سرور فهرست در دسترس نیست.</span>'; }
+  } catch (e) { box.innerHTML = '<span class="muted small">سرور فهرست در دسترس نیست. (' + String((e && e.message) || e).replace(/[<>&]/g, "").slice(0, 80) + ')</span>'; console.warn("bisim list", e); }
 }
 setInterval(() => { if (!S.room && S.mode === "public" && !document.hidden) refreshList(); }, 6000);
 
